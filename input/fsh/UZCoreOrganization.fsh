@@ -74,21 +74,18 @@ Description: "Uzbekistan Core Organization profile, used for representing health
     specialization 0..* MS and
     withoutLegalStatus 0..1 MS and
     organizationGrouping 0..1 MS
-
 * type[organizationType].coding 0..* MS
 * type[organizationType].coding
   * system 1..1 MS
   * system = $organization-types-uz-cs
   * code 1..1 MS
   * code from OrganizationTypeUZVS (required)
-
 * type[subordinationGroup].coding 0..1 MS
 * type[subordinationGroup].coding
   * system 1..1 MS
   * system = $organizational-subordination-group-cs
   * code 1..1 MS
   * code from OrganizationalSubordinationGroupVS (required)
-
 * type[nomenclatureGroup].coding 0..1 MS
 * type[nomenclatureGroup].coding
   * system 1..1 MS
