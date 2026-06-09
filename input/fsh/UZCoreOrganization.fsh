@@ -1,0 +1,147 @@
+Profile: UZCoreOrganization
+Parent: Organization
+Id: uz-core-organization
+Title: "UZ Core Organization"
+Description: "Uzbekistan Core Organization profile, used for representing healthcare organizations and their structure"
+
+* identifier MS
+* identifier ^slicing.discriminator.type = #value
+* identifier ^slicing.discriminator.path = "system"
+* identifier ^slicing.rules = #open
+* identifier ^slicing.description = "Organization identifiers"
+* identifier ^slicing.ordered = false 
+* identifier contains
+    taxId 0..1 MS and
+    argosId 0..1 MS and
+    smifID 0..1 MS and
+    minzdravId 0..1 MS
+
+* identifier[taxId]
+  * ^short = "Tax identifier of the organization"
+  * use = #official
+  * type 0..1 MS
+  * type = $identifier-type#TAX
+  * system 0..1 MS
+  * system = $organization-tax-id-system
+  * value 0..1
+
+* identifier[argosId]
+  * ^short = "ARGOS identifier of the organization"
+  * use = #official
+  * type 0..1 MS
+  * type = $identifier-type#XX
+  * system 0..1 MS
+  * system = $organization-argos-id-system
+  * value 0..1
+
+* identifier[smifID]
+  * ^short = "Identifier assigned by the State Medical Insurance Fund (SMIF)"
+  * obeys uzcore-org-1
+  * use 1..1
+  * use = #official
+  * type 0..1 MS
+  * type = $identifier-type#NIIP 
+  * system 0..1 MS
+  * system = $organization-shif
+  * value 0..1
+
+* identifier[minzdravId]
+  * ^short = "Unique identifier of the organization in Minzdrav"
+  * obeys uzcore-org-2
+  * use 1..1
+  * use = #official
+  * type 1..1 MS
+  * type = $identifier-type#XX 
+  * system 1..1 MS
+  * system = $organization-minzdrav
+  * value 1..1
+  * period 0..1 MS
+  * assigner 0..1 MS
+
+* active MS
+
+* type MS
+* type ^slicing.discriminator.type = #value
+* type ^slicing.discriminator.path = "coding.system"
+* type ^slicing.rules = #open
+* type ^slicing.ordered = false
+* type contains
+    organizationType 0..* MS and
+    subordinationGroup 0..1 MS and
+    nomenclatureGroup 0..1 MS and
+    organizationalStructure 0..1 MS and
+    organizationalServiceGroup 0..* MS and
+    specialization 0..* MS and
+    withoutLegalStatus 0..1 MS and
+    organizationGrouping 0..1 MS
+
+* type[organizationType].coding 0..* MS
+* type[organizationType].coding
+  * system 1..1 MS
+  * system = $organization-types-uz-cs
+  * code 1..1 MS
+  * code from OrganizationTypeUZVS (required)
+
+* type[subordinationGroup].coding 0..1 MS
+* type[subordinationGroup].coding
+  * system 1..1 MS
+  * system = $organizational-subordination-group-cs
+  * code 1..1 MS
+  * code from OrganizationalSubordinationGroupVS (required)
+
+* type[nomenclatureGroup].coding 0..1 MS
+* type[nomenclatureGroup].coding
+  * system 1..1 MS
+  * system = $nomenclature-group-cs
+  * code 1..1 MS
+  * code from NomenclatureGroupVS (required)
+
+* type[organizationalStructure].coding 0..1 MS
+* type[organizationalStructure].coding
+  * system 1..1 MS
+  * system = $organizational-structure-cs
+  * code 1..1 MS
+  * code from OrganizationalStructureVS (required)
+
+* type[organizationalServiceGroup].coding 0..* MS
+* type[organizationalServiceGroup].coding
+  * system 1..1 MS
+  * system = $organizational-service-group-cs
+  * code 1..1 MS
+  * code from OrganizationalServiceGroupVS (required)
+
+* type[specialization].coding 0..* MS
+* type[specialization].coding
+  * system 1..1 MS
+  * system = $organizational-specialization-cs
+  * code 1..1 MS
+  * code from OrganizationalSpecializationVS (required)
+
+* type[withoutLegalStatus].coding 0..1 MS
+* type[withoutLegalStatus].coding
+  * system 1..1 MS
+  * system = $organizational-subordination-institution-cs
+  * code 1..1 MS
+  * code from OrganizationalSubordinationInstitutionVS (required)
+
+* type[organizationGrouping].coding 0..1 MS
+* type[organizationGrouping].coding
+  * system 1..1 MS
+  * code 1..1 MS
+  * code from OrganizationGroupingVS (required)
+
+* insert MultilingualName(организации)
+
+* contact MS
+* partOf only Reference(Organization)
+* endpoint only Reference(Endpoint)
+
+Invariant: uzcore-org-1
+Description: "SMIF identifier value must match pattern ^[A-Z]{3}[0-9]{6}$"
+Severity: #error
+Expression: "value.matches('^[A-Z]{3}[0-9]{6}$')"
+
+Invariant: uzcore-org-2
+Description: "Minzdrav identifier value must match pattern ^[A-Z]{3}[0-9]{6}$"
+Severity: #error
+Expression: "value.matches('^[A-Z]{3}[0-9]{6}$')"
