@@ -96,7 +96,7 @@ Description: "Organizational structure of medical institutions"
   * ^designation[=].value = "Научно-исследовательский институт"
   * ^designation[+].language = #en
   * ^designation[=].value = "Research institute"
-
+  
 * #138 "Koʻp tarmoqli klinikasi"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Многопрофильная клиника"

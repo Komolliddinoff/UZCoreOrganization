@@ -74,21 +74,18 @@ Description: "Uzbekistan Core Organization profile, used for representing health
     specialization 0..* MS and
     withoutLegalStatus 0..1 MS and
     organizationGrouping 0..1 MS
-
 * type[organizationType].coding 0..* MS
 * type[organizationType].coding
   * system 1..1 MS
   * system = $organization-types-uz-cs
   * code 1..1 MS
   * code from OrganizationTypeUZVS (required)
-
 * type[subordinationGroup].coding 0..1 MS
 * type[subordinationGroup].coding
   * system 1..1 MS
   * system = $organizational-subordination-group-cs
   * code 1..1 MS
   * code from OrganizationalSubordinationGroupVS (required)
-
 * type[nomenclatureGroup].coding 0..1 MS
 * type[nomenclatureGroup].coding
   * system 1..1 MS
@@ -145,3 +142,67 @@ Invariant: uzcore-org-2
 Description: "Minzdrav identifier value must match pattern ^[A-Z]{3}[0-9]{6}$"
 Severity: #error
 Expression: "value.matches('^[A-Z]{3}[0-9]{6}$')"
+
+
+Instance: OrganizationExample
+InstanceOf: UZCoreOrganization
+Title: "Organization example"
+Description: "Пример организации на основе профиля Organization"
+Usage: #example
+* identifier[taxId]
+  * use = #official
+  * type = $identifier-type#TAX
+  * system = $organization-tax-id-system
+  * value = "203108505"
+* identifier[argosId]
+  * use = #official 
+  * type = $identifier-type#XX
+  * system = $organization-argos-id-system
+  * value = "22640"
+
+* identifier[smifID]
+  * use = #official
+  * type = $identifier-type#NIIP
+  * system = $organization-shif
+  * value = "OAA000024"
+
+* identifier[minzdravId]
+  * use = #official
+  * type = $identifier-type#XX
+  * system = $organization-minzdrav
+  * value = "OAA000024"
+  * period.start = 2024-01-15
+* active = true
+
+* type[organizationType].coding.system = $organization-types-uz-cs
+* type[organizationType].coding.code = #I
+
+* type[subordinationGroup].coding.system = $organizational-subordination-group-cs
+* type[subordinationGroup].coding.code = #I_1
+
+* type[nomenclatureGroup].coding.system = $nomenclature-group-cs 
+* type[nomenclatureGroup].coding.code = #II_100
+
+* type[organizationalStructure].coding.system = $organizational-structure-cs
+* type[organizationalStructure].coding.code = #110
+
+* type[organizationalServiceGroup].coding.system = $organizational-service-group-cs
+* type[organizationalServiceGroup].coding.code = #III_100
+
+* type[specialization].coding.system = $organizational-specialization-cs
+* type[specialization].coding.code = #145
+
+* type[withoutLegalStatus].coding.system = $organizational-subordination-institution-cs
+* type[withoutLegalStatus].coding.code = #STIR-I_30
+
+* name = "Respublika onkologiya markazi"
+  * extension[translation][0]
+    * extension[lang][0]
+      * valueCode = #ru
+    * extension[content][+]
+      * valueString = "Республиканский онкологический центр"
+  * extension[translation][+]
+    * extension[lang][0]
+      * valueCode = #kaa
+    * extension[content][+]
+      * valueString = "Respublika onkologiya orayı"
